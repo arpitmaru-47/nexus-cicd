@@ -1,5 +1,9 @@
 FROM node:22-alpine 
 
+# Update Alpine OS packages and npm toolchain
+RUN apk upgrade --no-cache \
+    && npm install -g npm@latest
+
 WORKDIR /app    
 
 COPY package*.json ./ 

@@ -66,9 +66,9 @@ jobs:
         with:
           context: .
           load: true
+          pull: true
+          no-cache: true
           tags: nexus-cicd:latest
-          cache-from: type=gha
-          cache-to: type=gha,mode=max
 
       - name: Scan Docker Image
         uses: aquasecurity/trivy-action@v0.36.0
