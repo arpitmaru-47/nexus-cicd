@@ -1,21 +1,23 @@
-FROM node:22-alpine 
 
-# Update Alpine OS packages and npm toolchain
-RUN apk upgrade --no-cache \
-    && npm install -g npm@latest
+FROM node:22-alpine
 
-WORKDIR /app    
+WORKDIR /app
 
-COPY package*.json ./ 
+# Update npm and its bundled dependencies
+RUN npm install -g npm@latest \
+    && npm cache clean --force
 
-RUN npm ci --omit=dev 
+COPY package*.json ./
+
+RUN npm ci --omit=dev \
+    && npm cache clean --force
 
 COPY src/ ./src/
 
-ENV NODE_ENV=production 
+ENV NODE_ENV=production
 
 EXPOSE 3000
 
-USER node 
+USER node
 
 CMD ["node", "src/server.js"]
